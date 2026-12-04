@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قواعد الوحدة الثانية - الثالث المتوسط | الأستاذ طه نعمت</title>
+    <!-- استيراد خط تجوال وخط Inter للنصوص الإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0b0f19',
+                        darkcard: '#111827',
+                        darkborder: '#1f2937',
+                        accent: '#3b82f6',
+                        accentHover: '#2563eb',
+                        gold: '#f59e0b',
+                        emerald: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .en-text {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            display: inline-block;
+        }
+        .en-block {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+        .formula-box {
+            background: linear-gradient(145deg, #161f33 0%, #0f1523 100%);
+            border-right: 4px solid #3b82f6;
+        }
+        .ministerial-card {
+            background: #131b2e;
+            border: 1px solid #1e293b;
+            transition: all 0.2s ease;
+        }
+        .ministerial-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-darkbg text-gray-100 antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-40 bg-darkcard/90 backdrop-blur-md border-b border-darkborder shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- زر القائمة للموبايل -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 en-text">
+                        U2
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">باقي مواضيع الوحدة الثانية (القطع، الإنشاءات، التمارين)</h1>
+                        <p class="text-xs text-gray-400">الصف الثالث المتوسط • إعداد الأستاذ نجحني (بدون القواعد)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط البحث السريع -->
+            <div class="hidden sm:flex items-center relative w-64 md:w-80">
+                <input type="text" id="searchInput" placeholder="ابحث في القطع، الإنشاءات، التمارين..." 
+                    class="w-full bg-gray-900/90 border border-gray-700 text-sm rounded-xl pr-10 pl-4 py-2 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                <svg class="w-4 h-4 text-gray-400 absolute right-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+        
+        <!-- القائمة الجانبية (الأقسام غير القواعد) -->
+        <aside id="sidebar" class="fixed inset-y-0 right-0 z-30 w-72 bg-darkcard border-l border-darkborder transform translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-300 ease-in-out flex flex-col h-[calc(100vh-4rem)] lg:sticky lg:top-16">
+            <div class="p-4 border-b border-darkborder flex items-center justify-between">
+                <span class="text-sm font-bold text-blue-400 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    أقسام الملزمة (6 مواضيع)
+                </span>
+                <button id="closeSidebarBtn" class="lg:hidden text-gray-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- قائمة المواضيع -->
+            <nav id="topicsNav" class="flex-1 overflow-y-auto p-3 space-y-2">
+                <!-- يتم توليد الأزرار برمجياً -->
+            </nav>
+
+            <!-- شريط التقدم -->
+            <div class="p-4 border-t border-darkborder bg-gray-900/50">
+                <div class="flex justify-between text-xs text-gray-400 mb-1.5">
+                    <span>الموضوع الحالي</span>
+                    <span id="progressText" class="font-bold text-blue-400">1 / 6</span>
+                </div>
+                <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                    <div id="progressBar" class="bg-blue-500 h-2 rounded-full transition-all duration-300" style="width: 16.6%"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- خلفية معتمة للموبايل عند فتح القائمة -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden backdrop-blur-xs"></div>
+
+        <!-- منطقة عرض المحتوى التفاعلي -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+            
+            <!-- شريط بحث للموبايل -->
+            <div class="sm:hidden mb-4 relative">
+                <input type="text" id="mobileSearchInput" placeholder="ابحث عن قاعدة أو مثال..." 
+                    class="w-full bg-darkcard border border-gray-700 text-sm rounded-xl pr-10 pl-4 py-2.5 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500">
+                <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+
+            <!-- شريط التنقل العلوي السريع (أرقام الأقسام) -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-darkborder no-scrollbar" id="topStepPills">
+                <!-- أزرار سريعة 1 إلى 8 -->
+            </div>
+
+            <!-- حاوية محتوى الدرس -->
+            <div id="lessonContainer" class="space-y-6">
+                <!-- يتم حقن محتوى الموضوع المختار هنا -->
+            </div>
+
+            <!-- أزرار التنقل بين الأقسام (السابق / التالي) -->
+            <div class="mt-10 pt-6 border-t border-darkborder flex flex-col sm:flex-row items-center justify-between gap-4">
+                <button id="prevBtn" onclick="navigateTopic(-1)" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-darkcard hover:bg-gray-800 border border-gray-700 text-gray-200 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    <span>الموضوع السابق</span>
+                </button>
+
+                <span id="bottomIndicator" class="text-sm text-gray-400 font-medium"></span>
+
+                <button id="nextBtn" onclick="navigateTopic(1)" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-600/20 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    <span>الموضوع التالي</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- رسالة منبثقة للنسخ (Toast) -->
+    <div id="copyToast" class="fixed bottom-5 left-5 z-50 bg-emerald-600 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-sm font-bold transform translate-y-20 opacity-0 transition-all duration-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span>تم نسخ النص بنجاح!</span>
+    </div>
+
+    <script>
+        // قاعدة البيانات الكاملة لباقي مواضيع الملزمة (نصاً وحرفياً من الملزمة)
+        const grammarTopics = [
+            {
+                id: 1,
+                titleAr: "مفردات وتوصيل الأفعال بالأسماء",
+                titleEn: "Vocabulary & Verb-Noun Collocations",
+                pages: "صفحة 30",
+                lesson: "Lesson 1 • تمرين (2) صفحة (22)",
+                sections: [
+                    {
+                        heading: "تمرين (2) صفحة (22) - Use a verb from the box to complete the phrases.",
+                        rules: [
+                            {
+                                label: "have / go / do / kick / read / score / spend / watch",
+                                formula: "a ball / a game / a hobby / a picnic / a rest / a story / a goal / the afternoon / some time / a point / a football match / shopping / fishing / TV / to the cinema",
+                                examples: [
+                                    { en: "a. have a picnic", ar: "يتنزه" },
+                                    { en: "b. have a rest", ar: "يأخذ استراحة" },
+                                    { en: "c. go to the cinema", ar: "ذهاب للسينما" },
+                                    { en: "d. go shopping", ar: "يذهب للتسوق" },
+                                    { en: "e. go fishing", ar: "صيد السمك" },
+                                    { en: "f. do a hobby", ar: "يمارس الهواية" },
+                                    { en: "g. kick a ball", ar: "يركل الكرة" },
+                                    { en: "h. read a story", ar: "يقرأ القصة" },
+                                    { en: "i. score a point", ar: "تسجيل نقطة" },
+                                    { en: "j. score a goal", ar: "تسجيل هدف" },
+                                    { en: "k. spend some time", ar: "قضاء بعض الوقت" },
+                                    { en: "l. spend the afternoon", ar: "قضاء العصر" },
+                                    { en: "m. watch TV", ar: "مشاهدة التلفاز" },
+                                    { en: "n. watch a game", ar: "مشاهدة المباراة" },
+                                    { en: "o. watch a football match", ar: "مشاهدة مباراة كرة قدم" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [],
+                ministerialExamples: []
+            },
+            {
+                id: 2,
+                titleAr: "تمارين المفردات والإملاء",
+                titleEn: "Vocabulary & Spelling Exercises",
+                pages: "صفحة 44 الى 45",
+                lesson: "Lesson 5 • تمارين النشاط",
+                sections: [
+                    {
+                        heading: "تمرين (1) صفحة (26) - complete the article with a verb from the box. use each word once.",
+                        rules: [
+                            {
+                                label: "النص نصاً من الملزمة",
+                                formula: "I read an interesting book recently. It was called the mountains of the moon. It was a science fiction story. The main characters were called Jim and Mary. They were astronauts - you know, people who go into space? They went to the moon. They found a mountain on the moon. It was made of gold. They got lots of the gold, but then the spaceship was too heavy. It couldn't take off. I didn't like the ending because it was very sad.",
+                                examples: []
+                            }
+                        ]
+                    },
+                    {
+                        heading: "تمرين (1) صفحة (28) - Put the words in the correct order to make questions.",
+                        rules: [
+                            {
+                                label: "الأسئلة والحلول نصاً من الملزمة",
+                                examples: [
+                                    { q: "a. new/what/you/comedy/in/play/this/character/TV/do/?", a: "What new character do you play in this TV comedy?" },
+                                    { q: "b. happy/got/you/were/the/when/part/you/?", a: "Were you happy when you got the part?" },
+                                    { q: "c. hear/the/how/news/did / you /?", a: "How did you hear the news?" },
+                                    { q: "d. play/the/how/school/did/about/ you / find out /?", a: "How did you find out about the school play?" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [],
+                ministerialExamples: [
+                    { q: "تمرين (4) صفحة (29) - Correct eight spelling mistakes: Lucy is an acter. She is in a new TV comdy. Lucy plays the caracter Samara. She did an audition. There where about 200 other girls at the audition. She got a phone col after the audition. Filming tuk six months. She had a speshial teacher who gave hur lessons every day.", a: "acter → actor | comdy → comedy | caracter → character | where → were | col → call | tuk → took | speshial → special | hur → her" }
+                ]
+            },
+            {
+                id: 3,
+                titleAr: "قطعة الكتاب: برنامج كوميدي",
+                titleEn: "A TV comedy (برنامج كوميدي)",
+                pages: "صفحة 46 الى 48",
+                lesson: "Lesson 6 • قطعة الكتاب",
+                sections: [
+                    {
+                        heading: "نص القطعة مقسماً لسهولة الحفظ (نصاً من الملزمة)",
+                        rules: [
+                            {
+                                label: "الجزء الأول",
+                                formula: "In this comedy, I play Samara, the daughter in a traditional family. I live with my mother, father and younger brother. My brother is very clumsy and is always having silly accidents. In the first episode, he accidently put salt instead of sugar in my mother's tea and it tasted awful! In every episode he trips over a lot and drops things.",
+                                note: "في هذه الكوميديا، ألعب دور سمارة، ابنة عائلة تقليدية. أعيش مع أمي وأبي وأخي الأصغر. أخي أخرق للغاية ويتعرض دائماً لحوادث سخيفة. في الحلقة الأولى، قام بوضع الملح بدلا من السكر في شاي أمي بالخطأ وكان طعمه سيئاً! في كل حلقة يتعثر كثيراً ويسقط الأشياء."
+                            },
+                            {
+                                label: "الجزء الثاني",
+                                formula: "I really enjoyed filming the latest episode because we go away as a family on a holiday. We stay in a fancy hotel with a swimming pool and my brother falls in the pool with all his clothes on. He gets soaked. Later that day, he spills his drink at lunch and then slips in the puddle. Next week, we are filming an episode where my brother puts cleaning fluid on his hair instead of hair gel and his hair turns green. It's going to be so funny!",
+                                note: "لقد استمتعت حقاً بتصوير الحلقة الأخيرة لأننا نذهب بعيداً كعائلة في عطلة. نقيم في فندق فاخر به حوض سباحة، فيسقط أخي في المسبح وهو يرتدي جميع ملابسه ينقع. وفي وقت لاحق من ذلك اليوم، سكب شرابه على الغداء ثم انزلق في البركة. الأسبوع القادم سنصور حلقة حيث يضع أخي سائل التنظيف على شعره بدلا من جل الشعر فيتحول شعره إلى اللون الأخضر. سيكون مضحكا جدا!"
+                            }
+                        ]
+                    },
+                    {
+                        heading: "تمارين كتاب النشاط صفحة (32 - 33) نصاً من الملزمة",
+                        rules: [
+                            {
+                                label: "تمرين (1) صفحة (32) - Answer the questions. Write short answers.",
+                                examples: [
+                                    { q: "1. What is the name of the girl Lucy play's? ما هو اسم مسرحية الفتاة لوسي ؟", a: "Samara." },
+                                    { q: "2. What Samara's brother like ما هو شكل شقيق", a: "He is very clumsy and always having silly accidents إنه أخرق للغاية ويتعرض دائماً لحوادث سخيفة ." },
+                                    { q: "3. What was in the mother tea? ماذا كان يوجد في شاي الأم؟", a: "Salt" },
+                                    { q: "4. What does Lucy say about filming the latest episode? ماذا تقول لوسي عن تصوير الحلقة الأخيرة؟", a: "She enjoyed because they go as a family on a holiday لقد استمتعت لأنهم يذهبون كعائلة في عطلة" },
+                                    { q: "5. What did Samara's brother spill at lunch? ماذا سكب شقيق سمارة على الغداء؟", a: "He spilled his drink . لقد سكب شرابه" }
+                                ]
+                            },
+                            {
+                                label: "تمرين (2) صفحة (32) - These sentences come from Lucy's article. Match the beginning and ending of each sentence.",
+                                examples: [
+                                    { q: "1. My brother is very clumsy", a: "(d) and is always having silly accidents." },
+                                    { q: "2. In the first episode, he accidently put salt instead of sugar in my mother's tea", a: "(e) and it tasted awful!" },
+                                    { q: "3. I really enjoyed filming the latest Episode", a: "(a) because we go away as a family on a holiday" },
+                                    { q: "4. We stay in a fancy hotel with a swimming pool", a: "(b) and my brother falls in the pool with all his clothes on!" },
+                                    { q: "5. Later that day, he spills his drink at lunch", a: "(c) and then slips in the puddle." }
+                                ]
+                            },
+                            {
+                                label: "تمرين (3) صفحة (33) - Complete these sentences about Lucy's TV show in the present simple. Use verbs from the box. You can use some verbs more than once. (Be - fall - put - spill - trip - drop - slip)",
+                                examples: [
+                                    { q: "1. My brother ........ very clumsy.", a: "My brother is very clumsy." },
+                                    { q: "2. In the first episode, my brother ........ salt in my mother's tea instead of sugar.", a: "In the first episode, my brother puts salt in my mother's tea instead of sugar." },
+                                    { q: "3. My brother ........ things and ........ over.", a: "My brother drops things and falls over." },
+                                    { q: "4. My brother ........ in the hotel pool.", a: "My brother falls in the hotel pool." },
+                                    { q: "5. Then he ........ his drink and ........ in the puddle.", a: "Then he spills his drink and slips in the puddle." }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [],
+                ministerialExamples: [
+                    { q: "1-What does Lucy play in the TV. Comedy ماذا تلعب دور لوسي في البرنامج الكوميدي", a: "- Lucy plays Samara تلعب دور سماره" },
+                    { q: "2-How old is Lucy كم عمر لوسي", a: "- She is 16 years old عمرها 16 سنة." },
+                    { q: "3-Who's Samara من هي سماره", a: "- She's a character in a TV. Comedy, the daughter in a traditional family. شخصية في برنامج كوميدي ابنة عائلة تقليدية" },
+                    { q: "4-Who takes the main part in TV. Comedy? من هو صاحب الدور الرئيسي في البرنامج الكوميدي", a: "- Lucy لوسي" },
+                    { q: "5-How is Samara's brother كيف هو اخ سماره", a: "-He is very clumsy شخص احمق" },
+                    { q: "6-Who does Samara live with? مع من تعيش سماره", a: "-She lives with her mother, father and younger brother. تعيش مع والدتها ووالدها واخوها" },
+                    { q: "7- What did Samara's brother put in his mother's tea? ماذا وضع اخ سماره في شاي والدته", a: "-He put salt instead of sugar. وضع ملح بدل السكر" },
+                    { q: "8-Where do they stay on a holiday? این اقاموا في العطلة", a: "They stay in a fancy hotel with a swimming pool. اقاموا في فندق فخم مع حوض سباحة" },
+                    { q: "9-Where does Samara's brother fall این وقع اخ سماره", a: "-He falls in the pool. وقع في الحوض" },
+                    { q: "10-What does Samara's brother put on his hair ماذا وضع اخ سماره في شعره", a: "He puts cleaning fluid.وضع سائل تنظيف" },
+                    { q: "11-Why did the mother dislike her tea لماذا الوالده لم ترغب الشاي", a: "Because it tasted awful. لأن طعمه فظيع" },
+                    { q: "12- Samara's brother is very clumsy and he always having silly accidents.", a: "اخ سماره اخرق ودائما يقوم بعمل اشياء حمقاء" },
+                    { q: "13-The brother's hair turns green.", a: "شعر الاخ تحول للاخضر" },
+                    { q: "14- Samara's brother spills his drink at lunch and then he slips in the puddle.", a: "اخ سماره سكب الشراب عند الغداء ومن ثم انزلق في بركة الماء" },
+                    { q: "تمرين خارجي - 1. Lucy's brother is clumsy and he always having silly accidents.", a: "(False) اخ لوسي اخرق ودائما يقوم بعمل اشياء حمقاء (خطأ)" },
+                    { q: "تمرين خارجي - 2. Samara is the name of the girls Lucy plays.", a: "(True) سماره اسم الفتاة التي تلعب دورها لوسي (صح)" },
+                    { q: "تمرين خارجي - 3. Samara's brother is older than her.", a: "(False) اخ سماره اكبر منها (خطأ)" },
+                    { q: "تمرين خارجي - 4. Samara's mother liked her tea", a: "(False) والدة سماره رغبت الشاي (خطأ)" },
+                    { q: "تمرين خارجي - 5. Lucy's character fell in the pool.", a: "(False) شخصية لوسي سقطت في الحوض (خطأ)" },
+                    { q: "تمرين خارجي - 6. Lucy's brother got very wet.", a: "(True) اخ لوسي تبلل" },
+                    { q: "تمرين خارجي - 7. Lucy plays Samara in a tragedy play.", a: "(False) لوسي تعلب دور سماره في مسرحية مأساوية (خطأ)" }
+                ]
+            },
+            {
+                id: 4,
+                titleAr: "إنشاءات الوحدة الثانية + تمارين",
+                titleEn: "Unit two Compositions & Exercises",
+                pages: "صفحة 51 الى 52",
+                lesson: "Lessons 7 & 8 • الانشاء",
+                sections: [
+                    {
+                        heading: "الإنشاء - Lesson 7 (صفحة 51)",
+                        rules: [
+                            {
+                                label: "Write an email. Invite your friend to attend your graduation ceremony in your school. Tell him / her about the date and the time of the ceremony.",
+                                formula: "Graduation Party\nFrom: Faris\nTo: Ahmed\nDear Ahmed\nAre you free on Tuesday, 30th of June? There is a school graduation party and I have two tickets. You must come because the party will be amazing. You will enjoy your time there. The party will beat Babylon Hotel at 5 o'clock in the afternoon. If you can't come, let me know so I can give the ticket to someone else..\nWrite back soon,\nFaris",
+                                note: "من : فارس\nإلى : أحمد\nعزيزي أحمد\nهل أنت حر يوم الثلاثاء 30 يونيو؟ هناك حفل تخرج من المدرسة ولدي تذكرتان. يجب أن تأتي لأن الحفلة ستكون مذهلة. سوف تستمتع بوقتك هناك. الحفلة ستكون في فندق بابل في الساعة 5 بعد الظهر. إذا لم تتمكن من الحضور ، فأخبرني حتى أتمكن من إعطاء التذكرة لشخص آخر ...\nاكتب مرة أخرى قريبا ،\nفارس"
+                            }
+                        ]
+                    },
+                    {
+                        heading: "الإنشاء - My favourite film - Lesson 8 (صفحة 52)",
+                        rules: [
+                            {
+                                label: "Write a fact file about your favourite flim.",
+                                examples: [
+                                    { en: "Title / العنوان: Al-Resala", ar: "فلم الرسالة" },
+                                    { en: "Realesed / الاصدار: 1976", ar: "1976" },
+                                    { en: "Genre: Historical", ar: "تاريخي" },
+                                    { en: "Director / المخرج: Mustafa AL-Akad", ar: "مصطفى العقاد" },
+                                    { en: "Scriptwriter / كاتب النص: Abdul Hameed Al sahar", ar: "عبد الحميد السحار" },
+                                    { en: "Main characters / ابرز الشخصيات: Abdullah Ghaith, Ahmed Salem, Mahmoud Saeed", ar: "عبد الله غيث، أحمد سالم، محمود سعيد" },
+                                    { en: "The story / القصة: it's about the life of our prophet Muhammad (PPUH) in Macca and the birth of Islam in the 7th century.", ar: "يتعلق الأمر بحياة نبينا محمد (صلى الله عليه واله) في مكة وولادة الإسلام في القرن السابع." },
+                                    { en: "Interesting facts / حقائق ممتعة: Battle of Bader", ar: "معركة بدر" },
+                                    { en: "My opinion / رأيي الشخصي: It's a really interesting film shows the events of our prophet's life in Mecca and his hijra to Madina.", ar: "إنه فيلم مثير للاهتمام حقًا يعرض أحداث حياة نبينا في مكة وهجرته إلى المدينة." }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [],
+                ministerialExamples: [
+                    { q: "تمرين (2) صفحة (34) - a. ........ you like to come to the school graduation party with me?", a: "would (هل)" },
+                    { q: "تمرين (2) صفحة (34) - b. Are you ........ on Thursday?", a: "free (فارغ)" },
+                    { q: "تمرين (2) صفحة (34) - c. Is Friday ........ for you?", a: "better (افضل)" },
+                    { q: "تمرين (2) صفحة (34) - d. Tell me if you ........ Thursday.", a: "prefer (يفضل)" },
+                    { q: "تمرين (2) صفحة (34) - e. We don't ........ to get ticket in advance.", a: "need (يحتاج)" },
+                    { q: "تمرين (2) صفحة (34) - f. It ........ at 8.00.", a: "starts (يبدأ)" },
+                    { q: "تمرين (2) صفحة (34) - g. The seats ........ 15,000 IQD.", a: "cost (يكلف)" },
+                    { q: "تمرين (2) صفحة (34) - h. ........ I get the cheapest?", a: "shall (هل)" },
+                    { q: "تمرين (1) صفحة (36) - Find words to match the definitions. 1. someone who works in an office", a: "clerk" },
+                    { q: "تمرين (1) صفحة (36) - 2. well known", a: "famous" },
+                    { q: "تمرين (1) صفحة (36) - 3. to exhibit or display", a: "show" },
+                    { q: "تمرين (1) صفحة (36) - 4. a business's money after expenses", a: "profit" },
+                    { q: "تمرين (1) صفحة (36) - 5. an assessment of something", a: "opinion" }
+                ]
+            },
+            {
+                id: 5,
+                titleAr: "تمارين المراجعة والمفردات",
+                titleEn: "Lesson 9 • تمرين (2) و تمرين (3) صفحة (38)",
+                pages: "صفحة 53",
+                lesson: "Lesson 9 • Unit two",
+                sections: [
+                    {
+                        heading: "تمرين (2) صفحة (38) - Use a verb from the box to complete the phrases. (Have - play - Write - go - Watch - spend - borrow)",
+                        rules: [
+                            {
+                                label: "الحلول نصاً من الملزمة",
+                                examples: [
+                                    { en: "1. Go to the cinema", ar: "1. Go to the cinema" },
+                                    { en: "2. Have a picnic", ar: "2. Have a picnic" },
+                                    { en: "3. Borrow a book", ar: "3. Borrow a book" },
+                                    { en: "4. Write a letter", ar: "4. Write a letter" },
+                                    { en: "5. Spend the morning", ar: "5. Spend the morning" },
+                                    { en: "6. Watch TV", ar: "6. Watch TV" },
+                                    { en: "7. Play a game", ar: "7. Play a game" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [],
+                ministerialExamples: [
+                    { q: "تمرين (3) صفحة (38) - Write the words to match the definition. 1. a scary book, film or play", a: "horror" },
+                    { q: "تمرين (3) صفحة (38) - 2. your opinion and facts about a book, film or play", a: "review" },
+                    { q: "تمرين (3) صفحة (38) - 3. activities like running, jumping and swimming", a: "sports" },
+                    { q: "تمرين (3) صفحة (38) - 4. always having silly accidents", a: "clumsy" }
+                ]
+            },
+            {
+                id: 6,
+                titleAr: "قصة / ستوري تايم: البطل",
+                titleEn: "The champion: البطل",
+                pages: "صفحة 54 الى 57",
+                lesson: "Lesson 10 • story",
+                sections: [
+                    {
+                        heading: "نص القصة مقسماً إلى فقرات (نصاً من الملزمة)",
+                        rules: [
+                            {
+                                label: "الجزء الأول",
+                                formula: "Karam was a very talented student. He enjoyed school and he was really good at sports especially basketball in fact, he played basketball for his school team. Karam also liked to help others. He helped his mother in the Kitchen, he helped his father in the garden and he helped his two younger brothers with their homework.",
+                                note: "كان كرم طالبا موهوبا جدا بالمدرسة، وكان جيدًا في الألعاب الرياضية، وخاصة كرة السلة. في الواقع، كان يلعب كرة السلة لفريق مدرسته كما كان كرم يحب مساعدة الآخرين كان يساعد والدته في المطبخ، ويساعد والده في الحديقة، ويساعد شقيقيه الأصغر في واجباتهما المدرسية."
+                            },
+                            {
+                                label: "الجزء الثاني",
+                                formula: "One day, Karam's mother asked him to go to the bakery to buy some bread. However, while he was walking, he saw a little girl run into the busy road. At the same time, a large car was speeding quickly along the road towards the girl. Karam saw the car, but the little girl didn't.",
+                                note: "وفي أحد الأيام طلبت والدة كرم منه أن يذهب إلى المخبز ليشتري خبزاً. ومع ذلك، بينما كان يمشي، رأى فتاة صغيرة تجري في الطريق المزدحم. وفي الوقت نفسه، كانت سيارة كبيرة مسرعة على طول الطريق باتجاه الفتاة رأى كرم السيارة لكن الطفلة لم تراها."
+                            },
+                            {
+                                label: "الجزء الثالث",
+                                formula: "Karam ran into the road and pushed the girl to safety. The car screeched to a stop. All the people on the street stopped and looked. The little girl was fine. she ran across the road to her family, who gave her a hug. Sadly, Karam was lying in the road. He had been hit by the speeding car, and his left foot was badly injured. Karam was taken to hospital. The doctors and nurses worked hard on him.",
+                                note: "ركض كرم إلى الطريق ودفع الفتاة إلى بر الأمان. صرخت السيارة حتى توقفت. توقف كل الناس في الشارع ونظروا الفتاة الصغيرة كانت بخير. ركضت عبر الطريق إلى عائلتها التي عانقتها. ومن المؤسف أن كرم كان ملقى على الطريق. لقد صدمته السيارة المسرعة، وأصيبت قدمه اليسرى بجروح بالغة. وتم نقل كرم إلى المستشفى. لقد عمل الأطباء والممرضات بجد عليه."
+                            },
+                            {
+                                label: "الجزء الرابع",
+                                formula: "Unfortunately, they couldn't save his foot. Karam suffered a lot during his treatment. and he felt very sad. He thought that this was the end of his sporting life. Would he ever be able to play basketball again? But Karam was lucky. He had a loving and supportive family. His parents and all of his family members visited and helped him during his treatment.",
+                                note: "ولسوء الحظ، لم يتمكنوا من إنقاذ قدمه. لقد عانى كرم كثيراً خلال فترة علاجه. وشعر بالحزن الشديد. كان يعتقد أن هذه كانت نهاية حياته الرياضية. هل سيكون قادرا على لعب كرة السلة مرة أخرى؟ لكن كرم كان محظوظاً. كان لديه عائلة محبة وداعمة. وقد زاره والديه وجميع أفراد أسرته وساعدوه أثناء علاجه."
+                            },
+                            {
+                                label: "الجزء الخامس",
+                                formula: "After a few months, he was able to use crutches and he returned to school. Everyone was happy to see him back at school and he had no problems at all academically. However, Karam still felt sad. sport had been an important part of his life, and now he couldn't do it. His teachers tried to encourage and support him by explaining all the other activities he could do, such as art, playing chess, joining a debating club and cooking. But none of them were basketball. Karam missed the physical activity, the speed the teamwork and the competition of his favourite sport.",
+                                note: "وبعد بضعة أشهر، أصبح قادرا على استخدام العكازات، وعاد إلى المدرسة. كان الجميع سعداء بعودته إلى المدرسة، ولم يكن لديه أي مشاكل أكاديمية على الإطلاق. لكن كرم ما زال يشعر بالحزن. لقد كانت الرياضة جزءا هاما من حياته والآن لا يستطيع أن يفعل ذلك. وحاول معلموه تشجيعه ودعمه من خلال شرح جميع الأنشطة الأخرى التي يمكنه القيام بها، مثل الفن ولعب الشطرنج والانضمام إلى نادي المناظرة والطهي. لكن لم يكن أي منهم كرة السلة. وافتقد كرم النشاط البدني والسرعة والعمل الجماعي والمنافسة في رياضته المفضلة."
+                            },
+                            {
+                                label: "الجزء السادس",
+                                formula: "One day, Karam's PE teacher told him about a wheelchair basketball team in his city. But Karam didn't have a wheelchair. 'Don't worry!' said the PE teacher. 'I will offer you one! So, Karam joined the team very quickly, he learnt how to turn, stop and sprint with his wheelchair. It was quick and light, and it felt like part of his body. Once again, he felt the speed, teamwork and competition of his favourite sport. He was soon good enough to become a member of the national team, and he began to participate in many international contests, where his team won several titles.",
+                                note: "ذات يوم، أخبره مدرس التربية البدنية لكرم عن فريق كرة السلة على الكراسي المتحركة في مدينته. لكن كرم لم يكن لديه كرسي متحرك. لا تقلق ! قال مدرس التربية البدنية . سأقدم لك واحدة وهكذا انضم كرم إلى الفريق . وسرعان ما تعلم كيفية الدوران والتوقف والركض بكرسيه المتحرك. لقد كان سريعًا وخفيفًا، وشعر وكأنه جزء من جسده. ومرة أخرى، شعر بالسرعة والعمل الجماعي والمنافسة في رياضته المفضلة. وسرعان ما أصبح عضواً في المنتخب الوطني، وبدأ بالمشاركة في العديد من المسابقات الدولية، حيث فاز فريقه بالعديد من الألقاب."
+                            }
+                        ]
+                    },
+                    {
+                        heading: "تمرين (2) صفحة (39) - Answer the questions.",
+                        rules: [
+                            {
+                                label: "الأسئلة والأجوبة نصاً من الملزمة",
+                                examples: [
+                                    { q: "a. Karam helped his brothers with their (homework / housework).", a: "homework" },
+                                    { q: "b. Karam ran into the road to save (his mother / his brother, a little girl)", a: "a little girl" },
+                                    { q: "c. Why was Karam lucky after his accident", a: "He had a loving and supportive family" },
+                                    { q: "d. Karam didn't do well academically when he returned to school. (true / false)", a: "false" },
+                                    { q: "e. Write four things Karam missed about playing basketball.", a: "Physical activity, the speed, the teamwork and the competition of his favorite sport." },
+                                    { q: "f. who helped Karam return to playing basketball ?", a: "His PE teacher." }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [],
+                ministerialExamples: [
+                    { q: "1. Who is Karam? من هو كرم؟", a: "Karam was a very talented student. كان كرم طالباً موهوباً جداً." },
+                    { q: "2. What was Karam's favorite sport? ما هي رياضة كرم المفضلة؟", a: "Basketball. كرة السلة" },
+                    { q: "3. Who did Karam help? من ساعد كرم؟", a: "He helped his mother in the kitchen, his father in the garden and his brothers with their homework. كان يساعد والدته في المطبخ، ووالده في الحديقة، وإخوته في واجباتهم المدرسية" },
+                    { q: "4. Where did Karam's mother ask him to go أين طلبت منه والدة كرم أن يذهب؟", a: "To the bakery to buy some bread. إلى المخبز لشراء بعض الخبز" },
+                    { q: "5. What did Karam see while he was walking? ماذا رأى كرم وهو يمشي؟", a: "He saw a little girl run into the busy road رأى فتاة صغيرة تركض في الطريق المزدحم" },
+                    { q: "6. A large car was speeding quickly towards Karam (True/False)", a: "كانت سيارة كبيرة مسرعة باتجاه كرم" },
+                    { q: "7. Did Karam see the car هل رأى كرم السيارة", a: "Yes, he did." },
+                    { q: "8. How did Karam save the little girl? كيف أنقذ كرم الطفلة الصغيرة", a: "He ran into the road and pushed the girl to safety ركض إلى الطريق ودفع الفتاة إلى بر الأمان" },
+                    { q: "9. Karam's right foot was badly injured. (True/False)", a: "أصيبت قدم كرم اليمنى بجروح بالغة" },
+                    { q: "10. Where was Karam taken? أين تم أخذ كرم؟", a: "To hospital. الى المستشفى." },
+                    { q: "11. Why was Karam taken to hospital? لماذا تم نقل كرم إلى المستشفى؟", a: "Because a car hit him لأن سيارة صدمته" },
+                    { q: "12. Could the doctors and nurses save Karam's foot? هل استطاع الأطباء والممرضون إنقاذ قدم كرم؟", a: "No, they couldn't. لا، لم يستطيعوا ذلك" },
+                    { q: "13. Why did Karam feel very sad لماذا شعر كرم بالحزن الشديد", a: "Because he thought that it was the end of his sporting life لأنه ظن أنها نهاية حياته الرياضية" },
+                    { q: "14. What did Karam miss after the accident? ماذا افتقد كرم بعد الحادث؟", a: "He missed the physical activity, the speed, the teamwork and the competition of his favorite sport. لقد افتقد النشاط البدني والسرعة والعمل الجماعي والمنافسة في رياضته المفضلة" },
+                    { q: "15. Would Karam ever be able to play basketball again? سيتمكن كرم من لعب كرة السلة مرة أخرى", a: "Yes, he would. نعم، سيفعل" },
+                    { q: "16.Sport had been an important part of Karam's life .", a: "الرياضة جزءاً مهماً من حياة كرم" },
+                    { q: "17. Did Karam have wheelchair هل كان لدى كرم كرسي متحرك", a: "No, he didn't." },
+                    { q: "18. Who offered Karam wheelchair? من عرض كرسي كرم المتحرك؟", a: "Karam's PE teacher مدرس التربية البدنية لدى كرم" },
+                    { q: "19. Karam became a member of the national team", a: "أصبح كرم عضوا في المنتخب الوطني" },
+                    { q: "20. What challenge did Karam overcome? ما هو التحدي الذي تغلب عليه كرم؟", a: "He could play basketball again after losing his left foot العب كرة السلة مرة أخرى بعد أن فقد قدمه اليسرى" },
+                    { q: "21. Did Karam's team win any titles? هل فاز فريق كرم بأي ألقاب", a: "Yes, they did نعم لقد فعلوا" }
+                ]
+            }
+        ];
+
+        let currentTopicIndex = 0;
+
+        // دالة نسخ النص إلى الحافظة
+        function copyText(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2000);
+        }
+
+        // زر نسخ جاهز للاستخدام في البطاقات
+        function getCopyButtonHTML(textToCopy) {
+            const escaped = textToCopy.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            return `
+                <button onclick="copyText('${escaped}')" title="نسخ النص" class="p-1.5 rounded-lg bg-gray-800/80 hover:bg-blue-600 text-gray-400 hover:text-white transition shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                </button>
+            `;
+        }
+
+        // بناء القائمة الجانبية والأزرار العلوية
+        function renderNavigation() {
+            const nav = document.getElementById('topicsNav');
+            const topPills = document.getElementById('topStepPills');
+            nav.innerHTML = '';
+            topPills.innerHTML = '';
+
+            grammarTopics.forEach((topic, idx) => {
+                const isActive = idx === currentTopicIndex;
+                
+                // عنصر القائمة الجانبية
+                const btn = document.createElement('button');
+                btn.onclick = () => selectTopic(idx);
+                btn.className = `w-full text-right p-3 rounded-xl transition flex items-start gap-3 border ${
+                    isActive 
+                    ? 'bg-blue-600/15 border-blue-500/50 text-white shadow-sm' 
+                    : 'bg-transparent border-transparent hover:bg-gray-800/60 text-gray-400 hover:text-gray-200'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+                        isActive ? 'bg-blue-600 text-white' : 'bg-gray-800 text-gray-400'
+                    }">${topic.id}</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-bold truncate ${isActive ? 'text-blue-300' : ''}">${topic.titleAr}</div>
+                        <div class="text-xs text-gray-500 en-text truncate block">${topic.titleEn}</div>
+                        <div class="text-[11px] text-amber-400/90 mt-1 font-medium">${topic.pages}</div>
+                    </div>
+                `;
+                nav.appendChild(btn);
+
+                // زر سريع في الأعلى
+                const pill = document.createElement('button');
+                pill.onclick = () => selectTopic(idx);
+                pill.className = `px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
+                    isActive
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                    : 'bg-darkcard text-gray-400 hover:bg-gray-800 hover:text-gray-200 border border-darkborder'
+                }`;
+                pill.innerHTML = `<span>${topic.id}.</span> <span>${topic.titleAr}</span>`;
+                topPills.appendChild(pill);
+            });
+
+            // تحديث شريط التقدم
+            const progressPct = ((currentTopicIndex + 1) / grammarTopics.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPct}%`;
+            document.getElementById('progressText').textContent = `${currentTopicIndex + 1} / ${grammarTopics.length}`;
+            document.getElementById('bottomIndicator').textContent = `القسم ${currentTopicIndex + 1} من ${grammarTopics.length} (${grammarTopics[currentTopicIndex].pages})`;
+
+            // تفعيل/تعطيل أزرار السابق والتالي
+            document.getElementById('prevBtn').disabled = currentTopicIndex === 0;
+            document.getElementById('nextBtn').disabled = currentTopicIndex === grammarTopics.length - 1;
+        }
+
+        // عرض محتوى الموضوع المحدد
+        function renderTopicContent() {
+            const topic = grammarTopics[currentTopicIndex];
+            const container = document.getElementById('lessonContainer');
+
+            let html = `
+                <!-- رأس بطاقة الموضوع -->
+                <div class="bg-gradient-to-l from-darkcard to-[#131c31] border border-darkborder rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold">
+                                الموضوع رقم (${topic.id})
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold">
+                                ${topic.pages}
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-gray-400 bg-gray-800/80 px-3 py-1 rounded-lg en-text">
+                            ${topic.lesson}
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${topic.titleAr}</h2>
+                    <p class="text-base sm:text-lg font-semibold text-blue-400 en-text">${topic.titleEn}</p>
+                </div>
+            `;
+
+            // إذا كان الموضوع هو جدول الأفعال الشاذة
+            if (topic.isTableTopic) {
+                html += `
+                    <div class="bg-darkcard border border-darkborder rounded-2xl overflow-hidden shadow-lg">
+                        <div class="p-4 border-b border-darkborder bg-gray-900/50 flex items-center justify-between">
+                            <h3 class="font-bold text-white flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                جدول تصاريف الأفعال الشاذة (V1 / V2 / V3)
+                            </h3>
+                            <span class="text-xs text-gray-400">${topic.verbsList.length} فعل</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-right">
+                                <thead class="bg-gray-900/80 text-gray-300 border-b border-darkborder">
+                                    <tr>
+                                        <th class="py-3 px-4 font-bold">المعنى</th>
+                                        <th class="py-3 px-4 font-bold en-text text-left">Infinitive / V1</th>
+                                        <th class="py-3 px-4 font-bold en-text text-left">Past Simple / V2</th>
+                                        <th class="py-3 px-4 font-bold en-text text-left">Past Participle / V3</th>
+                                        <th class="py-3 px-4 text-center">نسخ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800/70">
+                                    ${topic.verbsList.map(v => `
+                                        <tr class="hover:bg-gray-800/40 transition">
+                                            <td class="py-2.5 px-4 text-gray-300 font-medium">${v.ar}</td>
+                                            <td class="py-2.5 px-4 en-text text-left font-semibold text-blue-300">${v.v1}</td>
+                                            <td class="py-2.5 px-4 en-text text-left font-semibold text-emerald-400">${v.v2}</td>
+                                            <td class="py-2.5 px-4 en-text text-left font-semibold text-amber-300">${v.v3}</td>
+                                            <td class="py-2.5 px-4 text-center">
+                                                ${getCopyButtonHTML(`${v.v1} - ${v.v2} - ${v.v3}`)}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // عرض الأقسام والقواعد
+                topic.sections.forEach(sec => {
+                    html += `
+                        <div class="bg-darkcard border border-darkborder rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
+                            <h3 class="text-lg sm:text-xl font-bold text-blue-400 border-b border-gray-800 pb-3 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                ${sec.heading}
+                            </h3>
+                            <div class="space-y-4">
+                    `;
+
+                    sec.rules.forEach(rule => {
+                        html += `
+                            <div class="formula-box rounded-xl p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-sm font-bold text-amber-400">${rule.label}</span>
+                                    ${rule.formula ? getCopyButtonHTML(rule.formula) : ''}
+                                </div>
+                                ${rule.formula ? `
+                                    <div class="bg-gray-950/70 border border-gray-800 rounded-lg p-3 text-sm sm:text-base font-bold text-white tracking-wide">
+                                        ${rule.formula}
+                                    </div>
+                                ` : ''}
+                                ${rule.note ? `
+                                    <p class="text-sm text-gray-300 leading-relaxed bg-gray-900/50 p-3 rounded-lg border border-gray-800/80">
+                                        ${rule.note}
+                                    </p>
+                                ` : ''}
+                                ${rule.examples && rule.examples.length > 0 ? `
+                                    <div class="space-y-2 pt-1">
+                                        <span class="text-xs font-bold text-gray-400 block">أمثلة توضيحية:</span>
+                                        ${rule.examples.map(ex => {
+                                            if (ex.q) {
+                                                return `
+                                                    <div class="bg-gray-900/90 border border-gray-800 rounded-lg p-3 flex items-start justify-between gap-3">
+                                                        <div class="space-y-1.5 flex-1">
+                                                            <div class="en-block text-sm text-gray-200 font-medium">${ex.q}</div>
+                                                            <div class="en-block text-sm text-emerald-400 font-bold flex items-center gap-1.5">
+                                                                <span>✓</span> <span>${ex.a}</span>
+                                                            </div>
+                                                        </div>
+                                                        ${getCopyButtonHTML(`${ex.q}\nالجواب: ${ex.a}`)}
+                                                    </div>
+                                                `;
+                                            } else {
+                                                return `
+                                                    <div class="bg-gray-900/90 border border-gray-800 rounded-lg p-3 flex items-center justify-between gap-3">
+                                                        <div>
+                                                            <div class="en-block text-sm sm:text-base text-white font-semibold">${ex.en}</div>
+                                                            <div class="text-xs text-gray-400 mt-0.5">${ex.ar}</div>
+                                                        </div>
+                                                        ${getCopyButtonHTML(ex.en)}
+                                                    </div>
+                                                `;
+                                            }
+                                        }).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    });
+
+                    html += `</div></div>`;
+                });
+            }
+
+            // الملاحظات المهمة
+            if (topic.notes && topic.notes.length > 0) {
+                html += `
+                    <div class="bg-amber-950/20 border border-amber-500/30 rounded-2xl p-5 space-y-2.5">
+                        <h4 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            ملاحظات وقواعد ذهبية
+                        </h4>
+                        <ul class="space-y-2 text-sm text-gray-200 list-disc list-inside leading-relaxed">
+                            ${topic.notes.map(n => `<li>${n}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // الأمثلة الوزارية والتمارين مع الحلول المباشرة
+            if (topic.ministerialExamples && topic.ministerialExamples.length > 0) {
+                const allExamplesText = topic.ministerialExamples.map((m, i) => `${i + 1}. ${m.q}\nAns: ${m.a}`).join('\n\n');
+                html += `
+                    <div class="bg-darkcard border border-darkborder rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
+                            <h3 class="text-lg font-bold text-emerald-400 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                الأمثلة الوزارية والتمارين (محلولة مباشرة)
+                            </h3>
+                            <button onclick="copyText(\`${allExamplesText.replace(/`/g, '\\`')}\`)" class="text-xs bg-gray-800 hover:bg-blue-600 text-gray-200 hover:text-white px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 font-bold">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                نسخ جميع الأمثلة
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 gap-3">
+                            ${topic.ministerialExamples.map((ex, i) => `
+                                <div class="ministerial-card rounded-xl p-4 flex items-start justify-between gap-3">
+                                    <div class="space-y-2 flex-1">
+                                        <div class="flex items-start gap-2.5">
+                                            <span class="w-6 h-6 rounded-md bg-gray-800 text-gray-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                                            <p class="en-block text-sm sm:text-base text-gray-100 font-medium leading-relaxed">${ex.q}</p>
+                                        </div>
+                                        <div class="pr-8">
+                                            <div class="inline-flex items-center gap-2 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-lg">
+                                                <span class="text-xs font-bold text-emerald-400">الحل:</span>
+                                                <span class="en-text text-sm sm:text-base font-bold text-emerald-300">${ex.a}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    ${getCopyButtonHTML(`${ex.q}\nالحل: ${ex.a}`)}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // اختيار موضوع محدد
+        function selectTopic(index) {
+            currentTopicIndex = index;
+            renderNavigation();
+            renderTopicContent();
+            closeMobileSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // التنقل التالي / السابق
+        function navigateTopic(step) {
+            const newIndex = currentTopicIndex + step;
+            if (newIndex >= 0 && newIndex < grammarTopics.length) {
+                selectTopic(newIndex);
+            }
+        }
+
+        // البحث الفوري في المواضيع والأمثلة
+        function handleSearch(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                renderTopicContent();
+                return;
+            }
+
+            const container = document.getElementById('lessonContainer');
+            let resultsHTML = `
+                <div class="bg-blue-950/30 border border-blue-500/30 rounded-xl p-4 mb-4 flex items-center justify-between">
+                    <span class="text-sm font-bold text-blue-300">نتائج البحث عن: "${query}"</span>
+                    <button onclick="clearSearch()" class="text-xs bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-lg text-gray-300">إغلاق البحث</button>
+                </div>
+            `;
+
+            let foundCount = 0;
+
+            grammarTopics.forEach((topic, idx) => {
+                const titleMatch = topic.titleAr.toLowerCase().includes(q) || topic.titleEn.toLowerCase().includes(q);
+                const matchingExamples = (topic.ministerialExamples || []).filter(ex => 
+                    ex.q.toLowerCase().includes(q) || ex.a.toLowerCase().includes(q)
+                );
+
+                if (titleMatch || matchingExamples.length > 0) {
+                    foundCount++;
+                    resultsHTML += `
+                        <div class="bg-darkcard border border-darkborder rounded-2xl p-5 space-y-3 mb-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-amber-400 font-bold">${topic.pages}</span>
+                                    <h3 class="text-lg font-bold text-white">${topic.id}. ${topic.titleAr} <span class="text-sm text-blue-400 en-text">(${topic.titleEn})</span></h3>
+                                </div>
+                                <button onclick="clearSearch(); selectTopic(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">
+                                    فتح القسم
+                                </button>
+                            </div>
+                            ${matchingExamples.length > 0 ? `
+                                <div class="space-y-2 pt-2 border-t border-gray-800">
+                                    ${matchingExamples.map(ex => `
+                                        <div class="bg-gray-900/90 p-3 rounded-xl border border-gray-800 flex items-start justify-between gap-2">
+                                            <div>
+                                                <div class="en-block text-sm text-gray-200">${ex.q}</div>
+                                                <div class="en-block text-sm text-emerald-400 font-bold mt-1">✓ ${ex.a}</div>
+                                            </div>
+                                            ${getCopyButtonHTML(`${ex.q}\nالحل: ${ex.a}`)}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            });
+
+            if (foundCount === 0) {
+                resultsHTML += `
+                    <div class="text-center py-12 bg-darkcard rounded-2xl border border-darkborder">
+                        <p class="text-gray-400 font-bold">لم يتم العثور على نتائج مطابقة لـ "${query}"</p>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = resultsHTML;
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            renderTopicContent();
+        }
+
+        // التحكم بالقائمة الجانبية للموبايل
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function openMobileSidebar() {
+            sidebar.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+        document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+        overlay.addEventListener('click', closeMobileSidebar);
+
+        document.getElementById('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
+        document.getElementById('mobileSearchInput').addEventListener('input', (e) => handleSearch(e.target.value));
+
+        // التهيئة الأولية عند التحميل
+        window.onload = () => {
+            renderNavigation();
+            renderTopicContent();
+        };
+    </script>
+</body>
+</html>
